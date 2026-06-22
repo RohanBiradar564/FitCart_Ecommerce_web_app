@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>FitCart Project Report</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+        h1 { color: #6a5acd; text-align: center; border-bottom: 2px solid #6a5acd; padding-bottom: 10px; }
+        h2 { color: #2c3e50; border-bottom: 1px solid #ccc; padding-bottom: 5px; margin-top: 30px; }
+        h3 { color: #34495e; }
+        ul { margin-bottom: 20px; }
+        li { margin-bottom: 8px; }
+        .footer { text-align: center; margin-top: 50px; font-size: 12px; color: #777; border-top: 1px solid #eee; padding-top: 10px;}
+    </style>
+</head>
+<body>
+
+    <h1>FitCart: E-Commerce Web Application Project Report</h1>
+
+    <h2>1. Project Overview</h2>
+    <p><strong>Project Title:</strong> FitCart</p>
+    <p><strong>Objective:</strong> To develop a fully functional, secure, and responsive e-commerce web application tailored for sports and fashion apparel. The application provides a seamless shopping experience for customers while offering store administrators a robust dashboard to manage products, users, and orders.</p>
+
+    <h2>2. Technology Stack</h2>
+    <p>The application is built using a modern Java-based monolithic architecture.</p>
+    <ul>
+        <li><strong>Frontend:</strong> HTML5, CSS3 (Custom Responsive Styling), JSP (JavaServer Pages)</li>
+        <li><strong>Backend:</strong> Java 21, Jakarta EE (Servlets 6.0), JSTL (JavaServer Pages Standard Tag Library)</li>
+        <li><strong>Database:</strong> MySQL 8.0 (Integrated via JDBC)</li>
+        <li><strong>Server Environment:</strong> Apache Tomcat 10+</li>
+        <li><strong>Build Tool:</strong> Maven</li>
+    </ul>
+
+    <h2>3. System Architecture</h2>
+    <p>FitCart follows the <strong>Model-View-Controller (MVC)</strong> design pattern:</p>
+    <ul>
+        <li><strong>Model:</strong> Java classes (<code>User.java</code>, <code>Product.java</code>, <code>Cart.java</code>, <code>Order.java</code>) mapped to MySQL database tables using Data Access Objects (DAO).</li>
+        <li><strong>View:</strong> JSP files (<code>home.jsp</code>, <code>cart.jsp</code>, <code>checkout.jsp</code>) that render the user interface dynamically based on backend data.</li>
+        <li><strong>Controller:</strong> Jakarta Servlets (<code>HomeServlet</code>, <code>CartServlet</code>, <code>CheckoutServlet</code>) that handle HTTP requests, process business logic, interact with DAOs, and forward responses to the appropriate views.</li>
+    </ul>
+
+    <h2>4. Detailed Module Description</h2>
+
+    <h3>4.1. User Authentication & Authorization Module</h3>
+    <p>This module handles all security and session management aspects of the application.</p>
+    <ul>
+        <li><strong>Registration:</strong> Captures new user details and stores them in the <code>users</code> table.</li>
+        <li><strong>Login:</strong> Authenticates user credentials against the database and creates a secure HTTP Session.</li>
+        <li><strong>Role-Based Access Control:</strong> Identifies whether the logged-in user is a standard <code>CUSTOMER</code> or an <code>ADMIN</code>, adjusting UI elements accordingly.</li>
+    </ul>
+
+    <h3>4.2. Product Catalog Module</h3>
+    <p>Responsible for displaying the store's inventory to the customers.</p>
+    <ul>
+        <li><strong>Dynamic Display:</strong> Fetches products from the <code>products</code> table and renders them in a responsive grid.</li>
+        <li><strong>Category Filtering:</strong> Users can filter products based on predefined categories.</li>
+        <li><strong>Search Functionality:</strong> Allows users to query the database by product name or description.</li>
+    </ul>
+
+    <h3>4.3. Shopping Cart Module (Database-Backed)</h3>
+    <p>Uses a persistent database-backed cart ensuring users don't lose their items if they log out.</p>
+    <ul>
+        <li><strong>Add to Cart:</strong> Inserts a record into the <code>cart</code> table linking the user and the product.</li>
+        <li><strong>Quantity Management:</strong> Users can dynamically increase or decrease the quantity of items.</li>
+        <li><strong>Remove Items:</strong> Users can delete specific items from their cart entirely.</li>
+    </ul>
+
+    <h3>4.4. Wishlist Module (Session-Backed)</h3>
+    <p>Provides a quick way for users to save items they are interested in.</p>
+    <ul>
+        <li><strong>Add/Remove:</strong> Users can save products temporarily. This data is stored in the active HTTP Session, optimizing performance for casual browsing without database overhead.</li>
+    </ul>
+
+    <h3>4.5. Checkout & Order Processing Module</h3>
+    <p>The core business module that finalizes the e-commerce flow.</p>
+    <ul>
+        <li><strong>Address Capture:</strong> Prompts the user for their shipping details, storing them in the <code>addresses</code> table.</li>
+        <li><strong>Order Generation:</strong> Calculates the grand total and generates a master record in the <code>orders</code> table.</li>
+        <li><strong>Item Transfer:</strong> Iterates through the cart, transfers the items into <code>order_items</code> (locking in the purchase price), and then clears the cart table.</li>
+    </ul>
+
+    <h3>4.6. Administrator Dashboard Module</h3>
+    <p>A secure portal strictly accessible only by administrators.</p>
+    <ul>
+        <li><strong>Product Management:</strong> Admins can add new products, update existing inventory, and delete outdated products.</li>
+        <li><strong>User Management:</strong> Displays a list of all registered customers on the platform.</li>
+        <li><strong>Order Fulfillment:</strong> Allows admins to view all placed orders and dynamically update their statuses (e.g., "Placed", "Shipped").</li>
+    </ul>
+
+    <h2>5. Database Schema Overview</h2>
+    <p>The relational database (<code>FitCart</code>) is structured to ensure data integrity:</p>
+    <ul>
+        <li><strong>users:</strong> Stores identity, credentials, and roles.</li>
+        <li><strong>categories:</strong> Stores categorization tags for products.</li>
+        <li><strong>products:</strong> Stores item details, pricing, and image references.</li>
+        <li><strong>cart:</strong> Links users to products with quantities (Foreign keys).</li>
+        <li><strong>addresses:</strong> Stores user shipping destinations.</li>
+        <li><strong>orders:</strong> Master transaction records linking user, total amount, and address.</li>
+        <li><strong>order_items:</strong> Maps individual products to a specific order, acting as a historical ledger.</li>
+    </ul>
+
+    <div class="footer">
+        Generated for FitCart Project Submission
+    </div>
+
+</body>
+</html>

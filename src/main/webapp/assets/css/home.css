@@ -1,0 +1,63 @@
+* { margin:0; padding:0; box-sizing:border-box; font-family:Arial, sans-serif; }
+body { background:#f5f5f5; }
+
+.navbar { display:flex; justify-content:space-between; align-items:center; padding:20px 50px; background:white; box-shadow:0 2px 10px rgba(0,0,0,0.1); }
+.logo { font-size:24px; font-weight:bold; color:#6a5acd; text-decoration:none; }
+.menu a { margin-left:20px; text-decoration:none; color:#333; font-weight:bold; }
+.menu a:hover { color:#6a5acd; }
+
+.hero { 
+    position: relative; 
+    height: 55vh; 
+    min-height: 400px;
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    color: white; 
+    text-align: center; 
+    background-image: url('../images/banner.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    margin-bottom: 20px;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: -1;
+}
+
+.hero-content {
+    z-index: 1;
+    padding: 0 20px;
+}
+
+.hero h1 { 
+    font-size: 65px; 
+    margin-bottom: 10px; 
+    font-weight: 800; 
+    letter-spacing: 4px;
+    color: #6a5acd; /* FitCart Signature Purple */
+    text-transform: uppercase;
+    text-shadow: 2px 2px 10px rgba(255,255,255,0.7); /* Subtle light shadow to help purple stand out */
+}
+.hero h2 { font-size:32px; margin-bottom:15px; font-weight: bold; color: #ffffff; text-shadow: 1px 1px 5px rgba(0,0,0,0.8);}
+.hero p { font-size: 24px; color: #ffffff; opacity: 0.95; text-shadow: 1px 1px 5px rgba(0,0,0,0.8);}
+
+.container { max-width:1600px; width:95%; margin:40px auto; padding:0 20px; }
+.product-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:40px; }
+.product-card { background:white; border-radius:12px; overflow:hidden; box-shadow:0 6px 20px rgba(0,0,0,0.15); transition:0.3s; }
+.product-card:hover { transform:translateY(-8px); box-shadow:0 12px 30px rgba(0,0,0,0.2); }
+.product-card img { width:100%; height:350px; object-fit:cover; }
+.product-info { padding:20px; text-align:center; }
+.product-info h3 { color:#333; margin-bottom:10px; }
+.desc { color:#777; font-size:14px; margin-bottom:10px; }
+.price { font-size:18px; font-weight:bold; color:#6a5acd; margin-bottom:15px; }
+
+.btn { display:inline-block; padding:10px 20px; background:#6a5acd; color:white; text-decoration:none; border-radius:8px; font-weight:bold; }
+.btn:hover { background:#8a2be2; }
